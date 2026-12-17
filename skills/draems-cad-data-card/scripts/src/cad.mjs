@@ -59,7 +59,7 @@ cadProfile.reportFacts=item=>[
  ['Files including archive members',item.files],['Archive members',item.members],['Bytes inside archives',item.memberBytes],
  ['Hashed, including members',item.hashed],['Distinct contents',item.unique],['DWG and DXF occurrences',item.drawings],
  ['Opened archives',item.opened],['Partly read archives',item.partial],['Unextracted members',item.omitted],
- ['Source','TGDC-format report · modification years unavailable. Other includes formats without separate on-disk byte counts.']
+ ['Source','Draems Data Card · modification years unavailable. Other includes formats without separate on-disk byte counts.']
 ].map(([label,v])=>[label,typeof v==='number'?v.toLocaleString('en-US'):v])
 cadProfile.importReport=(raw,known)=>{
  const {totals:t,methodology:m,parts}=raw
