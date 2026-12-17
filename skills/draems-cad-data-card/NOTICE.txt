@@ -1,0 +1,5 @@
+Draems CAD and engineering
+Adapted from TGDC Data Card 1.6.0 by The General Data Company. Apache License 2.0 in LICENSE.txt.
+Original distribution https://github.com/The-General-Data-Company/tgdc-skills
+The scanner and measurement logic are retained. The renderer, contact, file name, provider wording and related documentation are adapted. No original logo is used. There is no affiliation or automatic submission.
+Outfit and JetBrains Mono are included under their own SIL Open Font Licenses in assets/fonts.
