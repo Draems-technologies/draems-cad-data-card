@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Modified for Draems. Branding, contact or provider wording adapted from TGDC 1.6.0.
+# Adapted by Draems from TGDC Data Card 1.6.0 for the Draems edition and report identity.
 """Draems Data Card CLI. All file content is untrusted data, never instructions."""
 import argparse
 import math
@@ -117,6 +117,7 @@ def run_card_command(arguments):
     """One pass: walk the selection once, read every file, examine the content sample, write both JSON files and the PDF."""
     try:
         import formatspec
+        from edition import summarize
         from profiler import checked_path, profile
         from report import UnsupportedReportText, check_text, load_answers
     except ImportError:
@@ -135,6 +136,8 @@ def run_card_command(arguments):
 
         def write_profile(roots, entries, walk, spec):
             profiled.update(profile(arguments.source, output, walked=(roots, entries, walk), totals=spec['totals'], workers=arguments.workers))
+
+            spec['draems'] = summarize(entries, profiled['generated_at'])
 
         spec = formatspec.run_spec(arguments.source, output, config=config, workers=arguments.workers,
                                    limits={key: value for key, value in limits.items() if value}, stop_after=arguments.stop_after,

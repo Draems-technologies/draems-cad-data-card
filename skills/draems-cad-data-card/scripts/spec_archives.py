@@ -1,3 +1,4 @@
+# Adapted by Draems from TGDC Data Card 1.6.0 for UTF-8 archive listings on macOS.
 """Reads compressed archives for the data format specification.
 
 Members are read once: hashed in a stream and, up to a size bound, parsed from
@@ -22,6 +23,7 @@ import re
 import shutil
 import signal
 import stat
+import sys
 import subprocess
 import tarfile
 import tempfile
@@ -255,6 +257,11 @@ def classify_member(name):
 
 
 SEVEN_WINDOWS = ['-sccUTF-8'] if portable.WINDOWS else []      # 7-Zip for Windows prints names in the console code page otherwise
+
+
+# The default p7zip console encoding on macOS decomposes accented paths.
+# Explicit UTF-8 keeps listing names identical to the names used for extraction.
+SEVEN_LISTING = ['-sccUTF-8'] if sys.platform == 'darwin' else SEVEN_WINDOWS
 
 
 def native_name(name):
@@ -698,7 +705,7 @@ class Reader:
         listing_path = os.path.join(folder, 'listing.txt')
         target = portable.plain(target)
         if tool in ('7zz', '7z'):
-            arguments = [executable, 'l', '-slt', '-ba', '-spd', '-bd'] + SEVEN_WINDOWS + [target]
+            arguments = [executable, 'l', '-slt', '-ba', '-spd', '-bd'] + SEVEN_LISTING + [target]
         elif tool == 'bsdtar':
             arguments = [executable, '-tvf', target]
         else:

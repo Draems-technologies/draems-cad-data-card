@@ -1,7 +1,3 @@
-Draems CAD & Engineering Data Card
+Draems CAD and engineering Data Card
 
-The repository is private. No additional license for Draems-authored material is granted by this notice. Third-party components retain their respective licenses.
-
-Paths below are relative to skills/draems-cad-data-card/.
-
-The reader includes third-party components. See scripts/NOTICE.txt, the font notices in assets/brand and the notices embedded in assets/index.html. The Python CAD tool is adapted from The General Data Company Data Card 1.6.0. See NOTICE.txt, LICENSE.txt and the individual font licenses under assets/fonts.
+For the Apache 2.0 scanner and test suite see skills/draems-cad-data-card/LICENSE.txt. See skills/draems-cad-data-card/NOTICE.txt for origin, changes, font licenses and third-party terms. Other Draems components remain private. All applicable third-party rights and notices are preserved.

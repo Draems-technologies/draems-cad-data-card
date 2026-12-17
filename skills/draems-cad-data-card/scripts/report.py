@@ -1,4 +1,4 @@
-# Modified for Draems. Branding, contact or provider wording adapted from TGDC 1.6.0.
+# Adapted by Draems from TGDC Data Card 1.6.0 for the Draems edition and report identity.
 """Render evidence-labeled Draems cards from aggregate JSON and explicit answers.
 
 All strings are data. Rendering never opens source files, loads user images,
@@ -29,7 +29,7 @@ MUTED = colors.HexColor('#A9A9A9')
 BLUE = colors.HexColor('#4C90F0')
 RULE = colors.HexColor('#303030')
 WIDTH = A4[0] - 72
-CONTACT = 'CAD and engineering'
+CONTACT = 'draems.io'
 PRODUCER = 'Draems'
 UNIQUE_FILES = 'Only unique files count: byte-identical copies (same SHA-256) count once. Revisions and versions count on their own.'
 METRICS = {
@@ -267,10 +267,51 @@ def _value(metric):
     return f"{_number(value)} {metric['unit']}"
 
 
+def _edition_summary(spec):
+    from edition import TITLE, GUIDE, category_totals
+    rows = category_totals(spec)
+    result = [PageBreak(), _heading(TITLE + ' / selected files'), Spacer(1, 6),
+              _paragraph(GUIDE, 10), Spacer(1, 10),
+              _paragraph('Files and bytes on disk, grouped by the Draems format register. Each archive counts once. The specification that follows also measures files inside archives. File extensions alone cannot establish usability or permission.', 9, MUTED),
+              Spacer(1, 11)]
+    if not rows:
+        result.append(_paragraph('No selected files were inventoried.', 10))
+        return result
+    cells = [[_label('Format group'), _label('Files'), _label('Bytes')]]
+    for name, (files, size) in rows:
+        cells.append([_paragraph(name, 9), _paragraph(_number(files), 8, WHITE, 'Mono'),
+                      _paragraph(_number(size), 8, WHITE, 'Mono')])
+    table = Table(cells, colWidths=[WIDTH - 222, 82, 140], repeatRows=1, hAlign='LEFT')
+    table.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+                               ('LINEBELOW', (0, 0), (-1, -1), .45, RULE),
+                               ('LEFTPADDING', (0, 0), (-1, -1), 0)]))
+    result.append(table)
+    return result
+
+
 def _header_footer(canvas, document):
     canvas.setFillColor(BG); canvas.rect(0, 0, *A4, fill=1, stroke=0)
-    canvas.setFillColor(WHITE); canvas.setFont('Outfit', 21)
-    canvas.drawString(36, A4[1] - 56, 'Draems')
+    # The paths and rotations follow the bundled Draems halo.svg.
+    canvas.saveState()
+    canvas.translate(54, A4[1] - 49)
+    canvas.scale(.4, -.4)
+    for position, tint in enumerate(['#0d1138', '#1c2689', '#2a3acb', '#5546ea', '#8f6bff', '#bd61f7', '#ec62f2', '#ff609d', '#ff5b65', '#ff9a1f', '#ff7947', '#c83f71']):
+        canvas.saveState()
+        canvas.rotate(6 - 30 * position)
+        canvas.translate(-50, -50)
+        ray = canvas.beginPath()
+        ray.moveTo(50, 4)
+        ray.curveTo(58.2, 12, 62, 25.5, 55.1, 38.6)
+        ray.curveTo(53.5, 37.8667, 51.8, 37.5, 50, 37.5)
+        ray.curveTo(44.9, 29, 43.1, 16.4, 50, 4)
+        ray.close()
+        canvas.setFillColor(colors.HexColor(tint))
+        canvas.drawPath(ray, stroke=0, fill=1)
+        canvas.restoreState()
+    canvas.restoreState()
+    canvas.setFillColor(WHITE)
+    canvas.setFont('Outfit', 21)
+    canvas.drawString(81, A4[1] - 56, 'Draems')
     canvas.setFont('Mono', 7); canvas.setFillColor(MUTED)
     canvas.drawRightString(A4[0] - 36, A4[1] - 51, 'DATA CARD / FOR REVIEW')
     canvas.setStrokeColor(RULE); canvas.line(36, 51, A4[0] - 36, 51)
@@ -278,7 +319,6 @@ def _header_footer(canvas, document):
     canvas.drawString(36, 34, f'Draems / {_number(document.page)}')
     canvas.setFillColor(WHITE); canvas.setFont('Outfit', 9)
     canvas.drawRightString(A4[0] - 36, 33, CONTACT)
-
 
 
 class LanguageChart(Flowable):
@@ -483,16 +523,18 @@ def render(profile_path, answers_path, output_path, spec_path=None):
     _fonts()
     story = _overview(profile, answers) + [PageBreak()] + _coverage(profile) + [PageBreak()] + _context(profile, answers) + [PageBreak()] + _methodology(profile)
     if spec is not None:
+        if 'draems' in spec:
+            story += _edition_summary(spec)
         story += spec_story(spec)
     directory = output_directory(output.parent)
-    temporary = '.tgdc-card-' + uuid.uuid4().hex + '.pdf'
+    temporary = '.draems-card-' + uuid.uuid4().hex + '.pdf'
     created = False
     try:
         verify_output_directory(output.parent, directory)
         descriptor = portable.open_at(directory, temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         created = True
         with os.fdopen(descriptor, 'wb') as stream:
-            document = SimpleDocTemplate(stream, pagesize=A4, leftMargin=36, rightMargin=36, topMargin=96, bottomMargin=68, title='Draems CAD Data Card', author='Draems', subject='Selected scope evidence and provider declarations', creator='Draems Data Card', producer=PRODUCER)
+            document = SimpleDocTemplate(stream, pagesize=A4, leftMargin=36, rightMargin=36, topMargin=96, bottomMargin=68, title='Draems CAD and engineering Data Card', author='Draems', subject='Selected scope evidence and provider declarations', creator='Draems Data Card', producer=PRODUCER)
             document.build(story, onFirstPage=_header_footer, onLaterPages=_header_footer)
         verify_output_directory(output.parent, directory)
         try:

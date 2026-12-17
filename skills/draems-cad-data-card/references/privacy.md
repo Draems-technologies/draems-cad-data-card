@@ -1,7 +1,7 @@
-<!-- Modified for Draems from TGDC 1.6.0. -->
+<!-- Adapted for Draems from TGDC Data Card 1.6.0. -->
 # Processing and customer controls
 
-This local Draems adaptation has no built-in sharing destination.
+Draems Data Card. Ask your Draems contact for help without sending private files.
 
 Before any selected-source access, you must explicitly confirm that you are authorized to use the selected scope and have excluded HIPAA Protected Health Information (PHI), payment-card data and other information regulated by PCI DSS. These exclusions apply to local processing, answers and host context. An explicit prior confirmation covering the same scope is reused. Without clear confirmation, the skill must not read, list or profile inputs; narrow the scope to eligible files or draft from non-sensitive provider-supplied aggregates. This confirmation is not automatic detection, sanitization or certification by the skill.
 
