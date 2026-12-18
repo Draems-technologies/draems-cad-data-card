@@ -4,7 +4,7 @@ Describe the native design formats, drawings and exchange files in a project arc
 
 ## Start the assessment
 
-**[Download the Draems questionnaire](https://github.com/Draems-technologies/draems-cad-data-card/releases/download/draems-cad-data-card-v2.2.0/Draems-assessment.html)**
+**[Download the Draems questionnaire](https://github.com/Draems-technologies/draems-cad-data-card/releases/download/draems-cad-data-card-v2.2.0/Draems-assessment-2.2.0.html)**
 
 Open the saved HTML in a desktop browser and choose **CAD**. No GitHub account is needed. The questionnaire works offline. Scanner setup needs Python 3.12 and internet access.
 
